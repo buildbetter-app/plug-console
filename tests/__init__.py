@@ -1,0 +1,1 @@
+"""Plug console regression tests."""

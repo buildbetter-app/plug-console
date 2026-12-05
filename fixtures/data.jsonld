@@ -1,0 +1,79 @@
+{
+  "@context": {
+    "pl": "https://plug.dev/ontology#",
+    "@vocab": "https://plug.dev/ontology#"
+  },
+  "@graph": [
+    {
+      "@id": "pl:team/platform",
+      "@type": "pl:Team",
+      "title": "Platform",
+      "onCall": "Maya"
+    },
+    {
+      "@id": "pl:team/support",
+      "@type": "pl:Team",
+      "title": "Support",
+      "onCall": "Devon"
+    },
+    {
+      "@id": "pl:incident/INC-101",
+      "@type": "pl:Incident",
+      "title": "Elevated API latency",
+      "severity": "critical",
+      "status": "open",
+      "createdAt": "2026-11-28T09:15:00Z",
+      "assignee": { "@id": "pl:team/platform" }
+    },
+    {
+      "@id": "pl:incident/INC-102",
+      "@type": "pl:Incident",
+      "title": "Webhook delivery retries",
+      "severity": "high",
+      "status": "investigating",
+      "createdAt": "2026-11-27T17:45:00Z",
+      "assignee": { "@id": "pl:team/support" }
+    },
+    {
+      "@id": "pl:incident/INC-103",
+      "@type": "pl:Incident",
+      "title": "Stale status page copy",
+      "severity": "low",
+      "status": "resolved",
+      "createdAt": "2026-11-25T12:00:00Z",
+      "assignee": { "@id": "pl:team/support" }
+    },
+    {
+      "@id": "pl:edge/scope/INC-101/platform",
+      "@type": "pl:Edge",
+      "pl:source": { "@id": "pl:incident/INC-101" },
+      "pl:target": { "@id": "pl:team/platform" },
+      "pl:relation": "scope",
+      "pl:properties": { "home": true }
+    },
+    {
+      "@id": "pl:edge/scope/INC-102/support",
+      "@type": "pl:Edge",
+      "pl:source": { "@id": "pl:incident/INC-102" },
+      "pl:target": { "@id": "pl:team/support" },
+      "pl:relation": "scope",
+      "pl:properties": { "home": true }
+    },
+    {
+      "@id": "pl:edge/scope/INC-103/support",
+      "@type": "pl:Edge",
+      "pl:source": { "@id": "pl:incident/INC-103" },
+      "pl:target": { "@id": "pl:team/support" },
+      "pl:relation": "scope",
+      "pl:properties": { "home": false }
+    },
+    {
+      "@id": "pl:edge/related/101-102",
+      "@type": "pl:Edge",
+      "pl:source": { "@id": "pl:incident/INC-101" },
+      "pl:target": { "@id": "pl:incident/INC-102" },
+      "pl:relation": "related",
+      "pl:properties": {}
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+state/
+state.bak-*/
+scopes-live.json
+.unit-backup
+__pycache__/
+*.pyc

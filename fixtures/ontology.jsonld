@@ -1,0 +1,47 @@
+{
+  "@context": {
+    "pl": "https://plug.dev/ontology#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "@vocab": "https://plug.dev/ontology#"
+  },
+  "@id": "pl:fixture-ontology",
+  "@type": "pl:Ontology",
+  "pl:version": "fixture-1",
+  "pl:types": [
+    {
+      "@id": "pl:Incident",
+      "@type": "pl:NodeType",
+      "pl:label": "Incident",
+      "pl:fields": {
+        "title": { "@id": "pl:title", "pl:datatype": "pl:text", "pl:required": true },
+        "severity": {
+          "@id": "pl:severity",
+          "pl:datatype": "pl:enum",
+          "pl:values": ["low", "high", "critical"]
+        },
+        "status": { "@id": "pl:status", "pl:datatype": "pl:status" },
+        "createdAt": { "@id": "pl:createdAt", "pl:datatype": "xsd:dateTime" },
+        "assignee": { "@id": "pl:assignee", "pl:datatype": "pl:node_ref", "pl:targetType": "pl:Team" }
+      }
+    },
+    {
+      "@id": "pl:Team",
+      "@type": "pl:NodeType",
+      "pl:label": "Team",
+      "pl:fields": {
+        "title": { "@id": "pl:title", "pl:datatype": "pl:text", "pl:required": true },
+        "onCall": { "@id": "pl:onCall", "pl:datatype": "pl:text" }
+      }
+    }
+  ],
+  "pl:statuses": [
+    { "@id": "pl:status/open", "pl:name": "open", "pl:category": "started" },
+    { "@id": "pl:status/investigating", "pl:name": "investigating", "pl:category": "started" },
+    { "@id": "pl:status/resolved", "pl:name": "resolved", "pl:category": "completed" },
+    { "@id": "pl:status/canceled", "pl:name": "canceled", "pl:category": "canceled" }
+  ],
+  "pl:edgeKinds": [
+    { "@id": "pl:scope", "pl:label": "Scope", "pl:properties": { "home": { "pl:datatype": "xsd:boolean" } } },
+    { "@id": "pl:related", "pl:label": "Related" }
+  ]
+}

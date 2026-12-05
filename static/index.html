@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="plug-console-build" content="__ASSET_BUILD__">
+  <title>Plug</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation"></aside>
+    <div class="main" id="main">
+      <section class="view" id="view" aria-live="off"></section>
+      <aside class="peek" id="peek" aria-label="Record details"></aside>
+    </div>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search">
+    <input id="pal-input" type="text" placeholder="Search records or jump to a view…" autocomplete="off" spellcheck="false" aria-controls="pal-list">
+    <div class="pal-list" id="pal-list" role="listbox"></div>
+    <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

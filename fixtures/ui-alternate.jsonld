@@ -1,0 +1,84 @@
+{
+  "@context": {
+    "pl": "https://plug.dev/ontology#",
+    "ui": "https://plug.dev/ui#",
+    "schema": "https://schema.org/",
+    "@vocab": "https://plug.dev/ui#"
+  },
+  "@graph": [
+    {
+      "@id": "ui:fixture-workspace",
+      "@type": "ui:Workspace",
+      "ui:title": "Incident desk",
+      "ui:parameter": [{ "@id": "ui:param/me" }],
+      "ui:sidebar": { "@id": "ui:sidebar" },
+      "ui:defaultView": { "@id": "ui:view/incidents" }
+    },
+    {
+      "@id": "ui:param/me",
+      "@type": "ui:Parameter",
+      "ui:name": "me",
+      "ui:datatype": "schema:Text",
+      "ui:default": "Maya"
+    },
+    {
+      "@id": "ui:sidebar",
+      "@type": "ui:Sidebar",
+      "ui:sections": [{ "@id": "ui/sidebar/incidents" }]
+    },
+    {
+      "@id": "ui/sidebar/incidents",
+      "@type": "ui:SidebarSection",
+      "ui:title": "Incident desk",
+      "ui:items": [
+        { "@id": "ui:nav/incidents" },
+        { "@id": "ui:nav/teams" }
+      ]
+    },
+    {
+      "@id": "ui:nav/incidents",
+      "@type": "ui:NavItem",
+      "ui:title": "Incidents",
+      "ui:view": { "@id": "ui:view/incidents" }
+    },
+    {
+      "@id": "ui:nav/teams",
+      "@type": "ui:NavItem",
+      "ui:title": "Teams",
+      "ui:view": { "@id": "ui:view/teams" }
+    },
+    {
+      "@id": "ui:view/incidents",
+      "@type": "ui:View",
+      "ui:title": "Incidents",
+      "ui:sourceType": { "@id": "pl:Incident" },
+      "ui:scope": { "@id": "ui:fixture-workspace" },
+      "ui:layout": "ui:list",
+      "ui:parameter": { "@id": "ui:param/me" },
+      "ui:filter": { "ui:field": "pl:status", "ui:in": ["open", "investigating"] },
+      "ui:sort": ["pl:severity", "-pl:createdAt"],
+      "ui:columns": ["pl:title", "pl:severity", "pl:status", "pl:assignee"]
+    },
+    {
+      "@id": "ui:view/incident-board",
+      "@type": "ui:View",
+      "ui:title": "By severity",
+      "ui:sourceType": { "@id": "pl:Incident" },
+      "ui:scope": { "@id": "ui:fixture-workspace" },
+      "ui:layout": "ui:board",
+      "ui:groupBy": "pl:severity",
+      "ui:filter": { "ui:field": "pl:status", "ui:in": ["open", "investigating"] },
+      "ui:columns": ["pl:title", "pl:status", "pl:assignee"]
+    },
+    {
+      "@id": "ui:view/teams",
+      "@type": "ui:View",
+      "ui:title": "Teams",
+      "ui:sourceType": { "@id": "pl:Team" },
+      "ui:scope": { "@id": "ui:fixture-workspace" },
+      "ui:layout": "ui:list",
+      "ui:sort": ["pl:title"],
+      "ui:columns": ["pl:title", "pl:onCall"]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=Plug console: web UI for the Plug ledger
+After=network-online.target plug-ledger.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/plug-console
+Environment=PLUG_CONSOLE_ME=you
+Environment=PLUG_CONSOLE_BIND=127.0.0.1
+Environment=PLUG_CONSOLE_PORT=7790
+# To expose over Tailscale, add your Tailscale IP/host and allowed Tailscale logins:
+# Environment=PLUG_CONSOLE_BIND=127.0.0.1,<tailscale-ip>
+# Environment=PLUG_CONSOLE_HOSTS=<host>.<tailnet>.ts.net,<host>
+# Environment=PLUG_CONSOLE_ALLOW_LOGINS=you@example.com
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -I %h/plug-console/server.py
+Restart=always
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=default.target

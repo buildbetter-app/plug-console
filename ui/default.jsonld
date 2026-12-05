@@ -1,0 +1,1937 @@
+{
+  "@context": {
+    "ui": "https://plug.dev/ui#",
+    "pl": "https://plug.dev/ontology#",
+    "schema": "https://schema.org/",
+    "@vocab": "https://plug.dev/ui#",
+    "id": "@id",
+    "type": "@type",
+    "sourceType": "ui:sourceType",
+    "scope": "ui:scope",
+    "layout": "ui:layout",
+    "filter": "ui:filter",
+    "sort": "ui:sort",
+    "columns": "ui:columns",
+    "groupBy": "ui:groupBy",
+    "sections": "ui:sections",
+    "items": "ui:items"
+  },
+  "@graph": [
+    {
+      "@id": "ui:workspace",
+      "@type": "ui:Workspace",
+      "ui:title": "Plug",
+      "ui:defaultView": {
+        "@id": "ui:view/needs-you"
+      },
+      "ui:parameter": [
+        {
+          "@id": "ui:param/me"
+        }
+      ],
+      "ui:sidebar": {
+        "@id": "ui:sidebar"
+      },
+      "ui:nodePages": [
+        {
+          "@id": "ui:page/project"
+        },
+        {
+          "@id": "ui:page/issue"
+        },
+        {
+          "@id": "ui:page/milestone"
+        }
+      ]
+    },
+    {
+      "@id": "ui:param/me",
+      "@type": "ui:Parameter",
+      "ui:name": "me",
+      "ui:datatype": "schema:Text",
+      "ui:source": "PLUG_CONSOLE_ME",
+      "ui:description": "The person named by waiting:<me> labels",
+      "ui:domainField": "pl:me"
+    },
+    {
+      "@id": "ui:sidebar",
+      "@type": "ui:Sidebar",
+      "ui:sections": [
+        {
+          "@id": "ui/sidebar/attention"
+        },
+        {
+          "@id": "ui/sidebar/work"
+        },
+        {
+          "@id": "ui/sidebar/reference"
+        },
+        {
+          "@id": "ui/sidebar/projects"
+        }
+      ]
+    },
+    {
+      "@id": "ui/sidebar/attention",
+      "@type": "ui:SidebarSection",
+      "ui:title": "Attention",
+      "ui:items": [
+        {
+          "@id": "ui/nav/needs-you"
+        },
+        {
+          "@id": "ui/nav/changes"
+        },
+        {
+          "@id": "ui/nav/blocked"
+        }
+      ]
+    },
+    {
+      "@id": "ui/sidebar/work",
+      "@type": "ui:SidebarSection",
+      "ui:title": "Work",
+      "ui:items": [
+        {
+          "@id": "ui/nav/in-progress"
+        },
+        {
+          "@id": "ui/nav/milestones"
+        },
+        {
+          "@id": "ui/nav/ready"
+        },
+        {
+          "@id": "ui/nav/all-issues"
+        }
+      ]
+    },
+    {
+      "@id": "ui/sidebar/projects",
+      "@type": "ui:SidebarSection",
+      "ui:title": "Projects",
+      "ui:sourceType": {
+        "@id": "pl:Project"
+      },
+      "ui:items": [
+        {
+          "@id": "ui/nav/project"
+        }
+      ],
+      "ui:dynamic": true
+    },
+    {
+      "@id": "ui/sidebar/reference",
+      "@type": "ui:SidebarSection",
+      "ui:title": "Reference",
+      "ui:items": [
+        { "@id": "ui/nav/ontology" }
+      ]
+    },
+    {
+      "@id": "ui/nav/ontology",
+      "@type": "ui:NavItem",
+      "ui:title": "Ontology",
+      "ui:icon": "ontology",
+      "ui:href": "/ontology",
+      "ui:view": { "@id": "ui:view/ontology" }
+    },
+    {
+      "@id": "ui:view/ontology",
+      "@type": "ui:View",
+      "ui:title": "Ontology",
+      "ui:description": "Node types, workflows and declared relationships.",
+      "ui:layout": "ui:ontology",
+      "ui:sourceType": { "@id": "pl:Ontology" },
+      "ui:scope": { "@id": "ui:workspace" }
+    },
+    {
+      "@id": "ui/nav/needs-you",
+      "@type": "ui:NavItem",
+      "ui:title": "Needs you",
+      "ui:icon": "inbox",
+      "ui:href": "/inbox",
+      "ui:view": {
+        "@id": "ui:view/needs-you"
+      },
+      "ui:count": {
+        "@id": "ui:count/needs-you"
+      }
+    },
+    {
+      "@id": "ui/nav/changes",
+      "@type": "ui:NavItem",
+      "ui:title": "Changes",
+      "ui:icon": "changes",
+      "ui:href": "/changes",
+      "ui:view": {
+        "@id": "ui:view/changes"
+      },
+      "ui:count": {
+        "@id": "ui:count/changes"
+      }
+    },
+    {
+      "@id": "ui/nav/in-progress",
+      "@type": "ui:NavItem",
+      "ui:title": "In progress",
+      "ui:icon": "active",
+      "ui:href": "/active",
+      "ui:view": {
+        "@id": "ui:view/in-progress"
+      },
+      "ui:count": {
+        "@id": "ui:count/in-progress"
+      }
+    },
+    {
+      "@id": "ui/nav/blocked",
+      "@type": "ui:NavItem",
+      "ui:title": "Blocked",
+      "ui:icon": "blocked",
+      "ui:href": "/blocked",
+      "ui:view": {
+        "@id": "ui/view/blocked-bottleneck"
+      },
+      "ui:alternateViews": [
+        {
+          "@id": "ui/view/blocked-by-issue"
+        }
+      ],
+      "ui:count": {
+        "@id": "ui:count/blocked"
+      }
+    },
+    {
+      "@id": "ui/nav/milestones",
+      "@type": "ui:NavItem",
+      "ui:title": "Milestones",
+      "ui:icon": "milestone",
+      "ui:href": "/milestones",
+      "ui:view": {
+        "@id": "ui/view/milestones"
+      },
+      "ui:count": {
+        "@id": "ui:count/milestones"
+      }
+    },
+    {
+      "@id": "ui/nav/ready",
+      "@type": "ui:NavItem",
+      "ui:title": "Ready to start",
+      "ui:icon": "active",
+      "ui:href": "/ready",
+      "ui:view": {
+        "@id": "ui/view/ready"
+      },
+      "ui:count": {
+        "@id": "ui:count/ready"
+      }
+    },
+    {
+      "@id": "ui/nav/all-issues",
+      "@type": "ui:NavItem",
+      "ui:title": "All issues",
+      "ui:icon": "project",
+      "ui:href": "/issues",
+      "ui:view": {
+        "@id": "ui/view/all-issues"
+      },
+      "ui:count": {
+        "@id": "ui:count/issues"
+      }
+    },
+    {
+      "@id": "ui/nav/project",
+      "@type": "ui:NavItem",
+      "ui:titleField": "pl:fields.title",
+      "ui:icon": "project",
+      "ui:hrefTemplate": "/p/{slug}",
+      "ui:nodePage": {
+        "@id": "ui:page/project"
+      }
+    },
+    {
+      "@id": "ui:view/needs-you",
+      "@type": "ui:View",
+      "ui:title": "Needs you",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": {
+        "@id": "ui:workspace"
+      },
+      "ui:layout": "ui:list",
+      "ui:parameter": {
+        "@id": "ui:param/me"
+      },
+      "ui:sections": [
+        {
+          "@id": "ui/view/needs-you/waiting-on-me",
+          "@type": "ui:Section",
+          "ui:title": "Waiting on you",
+          "ui:summary": "always",
+          "ui:exclusive": true,
+          "ui:filter": {
+            "ui:any": [
+              {
+                "ui:all": [
+                  {
+                    "ui:not": "$me"
+                  },
+                  {
+                    "ui:field": "pl:labels",
+                    "ui:labelNamespace": "waiting",
+                    "ui:exists": true
+                  }
+                ]
+              },
+              {
+                "ui:all": [
+                  "$me",
+                  {
+                    "ui:field": "pl:labels",
+                    "ui:labelNamespace": "waiting",
+                    "ui:eq": "$me"
+                  }
+                ]
+              }
+            ]
+          },
+          "ui:sort": [
+            "pl:fields.priority",
+            "pl:lastActivity"
+          ],
+          "ui:description": "Labelled waiting:{me} in Plug",
+          "ui:fallbackDescription": "Labelled waiting:<name> in Plug",
+          "ui:fallbackTitle": "Waiting on a person",
+          "ui:textParameter": "me"
+        },
+        {
+          "@id": "ui/view/needs-you/urgent-stuck",
+          "@type": "ui:Section",
+          "ui:title": "Urgent and stuck",
+          "ui:summary": "always",
+          "ui:exclusive": true,
+          "ui:filter": {
+            "ui:all": [
+              {
+                "ui:field": "pl:fields.priority",
+                "ui:lte": 1
+              },
+              {
+                "ui:derived": "blocked"
+              },
+              {
+                "ui:not": {
+                  "ui:derived": "deferred"
+                }
+              }
+            ]
+          },
+          "ui:hiddenCounts": [
+            {
+              "ui:name": "deferred",
+              "ui:filter": {
+                "ui:all": [
+                  {
+                    "ui:field": "pl:fields.priority",
+                    "ui:lte": 1
+                  },
+                  {
+                    "ui:derived": "blocked"
+                  },
+                  {
+                    "ui:derived": "deferred"
+                  }
+                ]
+              }
+            }
+          ],
+          "ui:sort": [
+            "pl:fields.priority",
+            "-ui:derived/downstreamCount"
+          ],
+          "ui:description": "Urgent or high priority, and blocked",
+          "ui:reason": "blockers"
+        },
+        {
+          "@id": "ui/view/needs-you/decisions",
+          "@type": "ui:Section",
+          "ui:title": "Open decisions",
+          "ui:limit": 6,
+          "ui:exclusive": true,
+          "ui:filter": {
+            "ui:all": [
+              {
+                "ui:field": "pl:kind",
+                "ui:eq": "decision"
+              },
+              {
+                "ui:not": {
+                  "ui:derived": "deferred"
+                }
+              }
+            ]
+          },
+          "ui:sort": [
+            "pl:fields.priority",
+            "pl:lastActivity"
+          ],
+          "ui:description": "Recorded as decisions and still open"
+        },
+        {
+          "@id": "ui/view/needs-you/waiting-on-other",
+          "@type": "ui:Section",
+          "ui:title": "Waiting on someone else",
+          "ui:exclusive": true,
+          "ui:requiresParameter": "me",
+          "ui:filter": {
+            "ui:field": "pl:labels",
+            "ui:labelNamespace": "waiting",
+            "ui:exists": true
+          },
+          "ui:sort": [
+            "pl:fields.priority",
+            "pl:lastActivity"
+          ],
+          "ui:description": "Labelled waiting on someone else",
+          "ui:reason": "waiting-on-others"
+        },
+        {
+          "@id": "ui/view/needs-you/cleanup",
+          "@type": "ui:Section",
+          "ui:title": "Needs cleanup",
+          "ui:collapsed": true,
+          "ui:exclusive": true,
+          "ui:filter": {
+            "ui:any": [
+              {
+                "ui:all": [
+                  {
+                    "ui:field": "pl:status",
+                    "ui:eq": "blocked"
+                  },
+                  {
+                    "ui:not": {
+                      "ui:derived": "effectiveBlocked"
+                    }
+                  }
+                ]
+              },
+              {
+                "ui:derived": "stalled"
+              }
+            ]
+          },
+          "ui:sort": [
+            "pl:lastActivity"
+          ],
+          "ui:description": "Ledger state that is probably out of date",
+          "ui:reason": "stale",
+          "ui:reasonBy": [
+            {
+              "ui:filter": {
+                "ui:field": "pl:status",
+                "ui:eq": "blocked"
+              },
+              "ui:value": "marked-blocked"
+            },
+            {
+              "ui:filter": {
+                "ui:derived": "stalled"
+              },
+              "ui:value": "stale"
+            }
+          ]
+        }
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        "pl:lastActivity",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:description": "Open work that needs a person, is urgent and stuck, or needs ledger cleanup.",
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:derived": "open"
+          },
+          {
+            "ui:derived": "visible"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "ui:view/changes",
+      "@type": "ui:View",
+      "ui:title": "Changes",
+      "ui:sourceType": {
+        "@id": "pl:Change"
+      },
+      "ui:scope": {
+        "@id": "ui:workspace"
+      },
+      "ui:layout": "ui:feed",
+      "ui:parameter": {
+        "@id": "ui:param/changesKind"
+      },
+      "ui:sort": [
+        "-pl:time"
+      ],
+      "ui:filter": {
+        "ui:field": "pl:time",
+        "ui:withinDays": 14
+      },
+      "ui:columns": [
+        "pl:kind",
+        "pl:target",
+        "pl:time",
+        "pl:actor",
+        "pl:summary"
+      ],
+      "ui:description": "Created, closed, comment, status, field, label, link, and removal events observed in the last 14 days."
+    },
+    {
+      "@id": "ui:view/in-progress",
+      "@type": "ui:View",
+      "ui:title": "In progress",
+      "ui:collectionPanel": {
+        "ui:sourceType": {
+          "@id": "pl:Project"
+        },
+        "ui:field": "pl:presence",
+        "ui:availableField": "pl:presenceOk",
+        "ui:titleField": "title",
+        "ui:detailField": "workingOn",
+        "ui:title": "Live sessions",
+        "ui:emptyText": "No agent is reporting a live session to Plug right now.",
+        "ui:unknownText": "Live sessions could not be checked for every project."
+      },
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": {
+        "@id": "ui:workspace"
+      },
+      "ui:layout": "ui:groupedList",
+      "ui:sections": [
+        {
+          "@id": "ui/view/in-progress/moving",
+          "@type": "ui:Section",
+          "ui:title": "Moving",
+          "ui:summary": "always",
+          "ui:limit": 50,
+          "ui:exclusive": true,
+          "ui:filter": {
+            "ui:all": [
+              {
+                "ui:derived": "working"
+              },
+              {
+                "ui:not": {
+                  "ui:derived": "stalled"
+                }
+              }
+            ]
+          },
+          "ui:description": "In progress with activity in the last 7 days",
+          "ui:reason": "owner",
+          "ui:sort": [
+            "-pl:lastActivity"
+          ]
+        },
+        {
+          "@id": "ui/view/in-progress/stalled",
+          "@type": "ui:Section",
+          "ui:title": "Stalled",
+          "ui:summary": "always",
+          "ui:limit": 50,
+          "ui:exclusive": true,
+          "ui:filter": {
+            "ui:derived": "stalled"
+          },
+          "ui:description": "In progress, but nothing has changed for over a week",
+          "ui:reason": "owner",
+          "ui:sort": [
+            "-pl:lastActivity"
+          ]
+        },
+        {
+          "@id": "ui/view/in-progress/blocked",
+          "@type": "ui:Section",
+          "ui:summary": "nonempty",
+          "ui:title": "Blocked",
+          "ui:limit": 50,
+          "ui:collapsed": true,
+          "ui:exclusive": true,
+          "ui:filter": {
+            "ui:not": {
+              "ui:derived": "working"
+            }
+          },
+          "ui:description": "Recorded as in progress, yet waiting on other work",
+          "ui:reason": "blockers"
+        }
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        "pl:lastActivity",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:description": "Recorded work in progress, split into moving, stalled, and blocked.",
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:derived": "open"
+          },
+          {
+            "ui:derived": "visible"
+          },
+          {
+            "ui:derived": "recordedWorking"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "ui/view/blocked-bottleneck",
+      "@type": "ui:View",
+      "ui:title": "Blocked",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": {
+        "@id": "ui:workspace"
+      },
+      "ui:layout": "ui:bottleneckGrouping",
+      "ui:groupBy": "pl:edges.effectiveBlocker",
+      "ui:groupSort": [
+        "-ui:derived/downstreamCount",
+        "-ui:derived/directCount",
+        "pl:fields.priority",
+        "pl:@id"
+      ],
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:derived": "open"
+          },
+          {
+            "ui:derived": "visible"
+          },
+          {
+            "ui:derived": "blocked"
+          }
+        ]
+      },
+      "ui:sort": [
+        "pl:fields.priority"
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        "pl:lastActivity",
+        "ui:derived/downstreamCount",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:description": "Each group is one blocking issue; the ones holding up the most work come first.",
+      "ui:reason": "blockers"
+    },
+    {
+      "@id": "ui/view/blocked-by-issue",
+      "@type": "ui:View",
+      "ui:title": "Blocked by issue",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": {
+        "@id": "ui:workspace"
+      },
+      "ui:layout": "ui:list",
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:derived": "open"
+          },
+          {
+            "ui:derived": "visible"
+          },
+          {
+            "ui:derived": "blocked"
+          }
+        ]
+      },
+      "ui:sort": [
+        "ui:derived/deferred",
+        "pl:fields.priority",
+        "-ui:derived/downstreamCount",
+        "ui:derived/recordId"
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        "pl:lastActivity",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:description": "Open blocked issues, ordered by priority and how many other issues each holds up.",
+      "ui:reason": "blockers"
+    },
+    {
+      "@id": "ui/view/milestones",
+      "@type": "ui:View",
+      "ui:title": "Milestones",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Milestone"
+        },
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": {
+        "@id": "ui:workspace"
+      },
+      "ui:layout": "ui:rollup",
+      "ui:filter": {
+        "ui:any": [
+          {
+            "ui:field": "pl:labels",
+            "ui:labelNamespace": "milestone",
+            "ui:exists": true
+          },
+          {
+            "ui:field": "pl:@type",
+            "ui:eq": "pl:Milestone"
+          },
+          {
+            "ui:field": "pl:kind",
+            "ui:eqFolded": "milestone"
+          },
+          {
+            "ui:field": "pl:labels",
+            "ui:eqFolded": "milestone"
+          },
+          {
+            "ui:edge": "pl:edges.parentChild",
+            "ui:hasChildren": true
+          }
+        ]
+      },
+      "ui:rollup": {
+        "ui:memberEdges": [
+          "pl:edges.parentChild",
+          "pl:edges.milestoneMembership"
+        ],
+        "ui:labelNamespace": "milestone:",
+        "ui:progress": "ui:derived/progress",
+        "ui:due": "pl:fields.dueAt",
+        "ui:blockers": "ui:derived/externalBlockers",
+        "ui:titleField": "pl:fields.title",
+        "ui:labelField": "pl:labels",
+        "ui:labelKind": "milestone",
+        "ui:parentKind": "epic",
+        "ui:kindOrder": [
+          "milestone",
+          "epic"
+        ],
+        "ui:headerFilter": {
+          "ui:any": [
+            {
+              "ui:field": "pl:@type",
+              "ui:eq": "pl:Milestone"
+            },
+            {
+              "ui:field": "pl:kind",
+              "ui:eqFolded": "milestone"
+            },
+            {
+              "ui:field": "pl:labels",
+              "ui:eqFolded": "milestone"
+            }
+          ]
+        },
+        "ui:closedAt": "pl:closedAt",
+        "ui:memberView": {
+          "@id": "ui:view/milestone/members"
+        }
+      },
+      "ui:sort": [
+        "ui:rollup/kindRank",
+        "ui:rollup/closed",
+        "ui:rollup/labelOrder",
+        "pl:fields.priority",
+        "-ui:rollup/progress",
+        "pl:@id"
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "ui:derived/progress",
+        "pl:fields.dueAt",
+        "ui:derived/externalBlockers"
+      ],
+      "ui:description": "Milestones from milestone labels and headers, plus epics from parent-child rollups.",
+      "ui:reason": "blockers"
+    },
+    {
+      "@id": "ui/view/ready",
+      "@type": "ui:View",
+      "ui:title": "Ready to start",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": {
+        "@id": "ui:workspace"
+      },
+      "ui:layout": "ui:list",
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:derived": "open"
+          },
+          {
+            "ui:derived": "visible"
+          },
+          {
+            "ui:derived": "readyEligible"
+          },
+          {
+            "ui:derived": "ready"
+          },
+          {
+            "ui:not": {
+              "ui:derived": "blocked"
+            }
+          },
+          {
+            "ui:not": {
+              "ui:derived": "hasOpenChildren"
+            }
+          }
+        ]
+      },
+      "ui:sort": [
+        "pl:fields.priority",
+        "pl:createdAt",
+        "pl:@id"
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        "pl:lastActivity",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:description": "Open, not blocked, not started and with no open sub-issues; highest priority first.",
+      "ui:reason": "parent"
+    },
+    {
+      "@id": "ui/view/all-issues",
+      "@type": "ui:View",
+      "ui:title": "All issues",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": {
+        "@id": "ui:workspace"
+      },
+      "ui:layout": "ui:groupedList",
+      "ui:groupBy": "ui:param/groupBy",
+      "ui:parameter": {
+        "@id": "ui:param/groupBy"
+      },
+      "ui:filter": {
+        "ui:derived": "visible"
+      },
+      "ui:sort": [
+        "pl:fields.priority",
+        "-pl:lastActivity"
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        "pl:lastActivity",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:description": "Group issues by status, priority, parent, project, or label.",
+      "ui:groupOptions": [
+        {
+          "ui:value": "status",
+          "ui:label": "Status",
+          "ui:groupBy": {
+            "ui:field": "ui:derived/lifecycle",
+            "ui:order": [
+              "working",
+              "blocked",
+              "todo",
+              "deferred",
+              "done",
+              "canceled"
+            ]
+          }
+        },
+        {
+          "ui:value": "priority",
+          "ui:label": "Priority",
+          "ui:groupBy": {
+            "ui:field": "pl:fields.priority",
+            "ui:emptyLabel": "No priority",
+            "ui:valueLabels": {
+              "0": "Urgent",
+              "1": "High",
+              "2": "Medium",
+              "3": "Low",
+              "4": "Backlog"
+            }
+          }
+        },
+        {
+          "ui:value": "parent",
+          "ui:label": "Parent",
+          "ui:groupBy": {
+            "ui:relation": "parent-child",
+            "ui:direction": "in",
+            "ui:emptyLabel": "No parent"
+          }
+        },
+        {
+          "ui:value": "project",
+          "ui:label": "Project",
+          "ui:aliases": [
+            "scope"
+          ],
+          "ui:groupBy": {
+            "ui:relation": "scope",
+            "ui:direction": "out",
+            "ui:emptyLabel": "No project"
+          },
+          "ui:workspaceOnly": true
+        }
+      ],
+      "ui:hideFilters": [
+        {
+          "ui:name": "done",
+          "ui:unlessParameter": "showDone",
+          "ui:filter": {
+            "ui:not": {
+              "ui:derived": "open"
+            }
+          }
+        },
+        {
+          "ui:name": "deferred",
+          "ui:unlessParameter": "showFrozen",
+          "ui:filter": {
+            "ui:derived": "deferred"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ui:param/groupBy",
+      "@type": "ui:Parameter",
+      "ui:name": "groupBy",
+      "ui:datatype": "schema:Text",
+      "ui:default": "status",
+      "ui:options": [
+        "status",
+        "priority",
+        "parent",
+        "project"
+      ],
+      "ui:optionSource": "labelNamespaces",
+      "ui:excludeNamespaces": [
+        "thread"
+      ]
+    },
+    {
+      "@id": "ui:param/showFrozen",
+      "@type": "ui:Parameter",
+      "ui:name": "showFrozen",
+      "ui:datatype": "schema:Boolean",
+      "ui:default": false
+    },
+    {
+      "@id": "ui:param/showDone",
+      "@type": "ui:Parameter",
+      "ui:name": "showDone",
+      "ui:datatype": "schema:Boolean",
+      "ui:default": false
+    },
+    {
+      "@id": "ui:param/changesKind",
+      "@type": "ui:Parameter",
+      "ui:name": "changesKind",
+      "ui:datatype": "schema:Text",
+      "ui:default": "all",
+      "ui:options": [
+        "all",
+        "created",
+        "closed",
+        "comment",
+        "status"
+      ]
+    },
+    {
+      "@id": "ui:page/project",
+      "@type": "ui:NodePage",
+      "ui:titleField": "pl:fields.title",
+      "ui:sourceType": {
+        "@id": "pl:Project"
+      },
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:overview",
+      "ui:views": [
+        {
+          "@id": "ui/view/project/waiting"
+        },
+        {
+          "@id": "ui/view/project/in-progress"
+        },
+        {
+          "@id": "ui/view/project/blocked"
+        },
+        {
+          "@id": "ui/view/project/ready-tile"
+        },
+        {
+          "@id": "ui/view/project/closed"
+        },
+        {
+          "@id": "ui/view/project/rollups"
+        },
+        {
+          "@id": "ui/view/project/ready"
+        },
+        {
+          "@id": "ui/view/project/recent"
+        }
+      ],
+      "ui:relations": [
+        "pl:edges.scope"
+      ]
+    },
+    {
+      "@id": "ui/view/project/rollups",
+      "@type": "ui:View",
+      "ui:title": "Milestones and epics",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Milestone"
+        },
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:rollup",
+      "ui:filter": {
+        "ui:any": [
+          {
+            "ui:field": "pl:labels",
+            "ui:labelNamespace": "milestone",
+            "ui:exists": true
+          },
+          {
+            "ui:field": "pl:@type",
+            "ui:eq": "pl:Milestone"
+          },
+          {
+            "ui:field": "pl:kind",
+            "ui:eqFolded": "milestone"
+          },
+          {
+            "ui:field": "pl:labels",
+            "ui:eqFolded": "milestone"
+          },
+          {
+            "ui:edge": "pl:edges.parentChild",
+            "ui:hasChildren": true
+          }
+        ]
+      },
+      "ui:rollup": {
+        "ui:memberEdges": [
+          "pl:edges.parentChild",
+          "pl:edges.milestoneMembership"
+        ],
+        "ui:labelNamespace": "milestone:",
+        "ui:progress": "ui:derived/progress",
+        "ui:due": "pl:fields.dueAt",
+        "ui:blockers": "ui:derived/externalBlockers",
+        "ui:titleField": "pl:fields.title",
+        "ui:labelField": "pl:labels",
+        "ui:labelKind": "milestone",
+        "ui:parentKind": "epic",
+        "ui:kindOrder": [
+          "milestone",
+          "epic"
+        ],
+        "ui:headerFilter": {
+          "ui:any": [
+            {
+              "ui:field": "pl:@type",
+              "ui:eq": "pl:Milestone"
+            },
+            {
+              "ui:field": "pl:kind",
+              "ui:eqFolded": "milestone"
+            },
+            {
+              "ui:field": "pl:labels",
+              "ui:eqFolded": "milestone"
+            }
+          ]
+        },
+        "ui:closedAt": "pl:closedAt",
+        "ui:memberView": {
+          "@id": "ui:view/milestone/members"
+        }
+      },
+      "ui:tile": false,
+      "ui:opens": "milestones",
+      "ui:description": "Milestones and epics in this project.",
+      "ui:sort": [
+        "ui:rollup/kindRank",
+        "ui:rollup/closed",
+        "ui:rollup/labelOrder",
+        "pl:fields.priority",
+        "-ui:rollup/progress",
+        "pl:@id"
+      ]
+    },
+    {
+      "@id": "ui/view/project/ready",
+      "@type": "ui:View",
+      "ui:title": "Up next",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:list",
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:derived": "open"
+          },
+          {
+            "ui:derived": "visible"
+          },
+          {
+            "ui:derived": "readyEligible"
+          },
+          {
+            "ui:derived": "ready"
+          },
+          {
+            "ui:not": {
+              "ui:derived": "blocked"
+            }
+          },
+          {
+            "ui:not": {
+              "ui:derived": "hasOpenChildren"
+            }
+          }
+        ]
+      },
+      "ui:sort": [
+        "pl:fields.priority",
+        "pl:createdAt",
+        "pl:@id"
+      ],
+      "ui:tile": false,
+      "ui:opens": "ready",
+      "ui:description": "Open work ready to start in this project.",
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ]
+    },
+    {
+      "@id": "ui/view/project/recent",
+      "@type": "ui:View",
+      "ui:title": "Recent changes",
+      "ui:sourceType": {
+        "@id": "pl:Change"
+      },
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:feed",
+      "ui:filter": {
+        "ui:field": "pl:time",
+        "ui:withinDays": 14
+      },
+      "ui:sort": [
+        "-pl:time"
+      ],
+      "ui:tile": false,
+      "ui:opens": "changes",
+      "ui:description": "Changes observed for this project in the last fourteen days.",
+      "ui:mergeComments": false
+    },
+    {
+      "@id": "ui:page/issue",
+      "@type": "ui:NodePage",
+      "ui:titleField": "pl:fields.title",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:detail",
+      "ui:fields": [
+        {
+          "ui:field": "pl:@id",
+          "ui:widget": "ui:identity"
+        },
+        {
+          "ui:field": "pl:fields.title",
+          "ui:widget": "ui:title"
+        },
+        {
+          "ui:field": "pl:status",
+          "ui:widget": "ui:status"
+        },
+        {
+          "ui:field": "pl:fields.priority",
+          "ui:widget": "ui:priority"
+        },
+        {
+          "ui:field": "pl:type",
+          "ui:widget": "ui:text",
+          "ui:label": "Type"
+        },
+        "pl:kind",
+        {
+          "ui:field": "pl:scope",
+          "ui:label": "Project"
+        },
+        {
+          "ui:field": "pl:parent",
+          "ui:widget": "ui:node-ref",
+          "ui:label": "Parent"
+        },
+        {
+          "ui:field": "pl:fields.labels",
+          "ui:widget": "ui:labels"
+        },
+        "pl:assignee",
+        {
+          "ui:field": "pl:owner",
+          "ui:widget": "ui:text",
+          "ui:label": "Owner"
+        },
+        "pl:createdAt",
+        "pl:lastActivity",
+        {
+          "ui:field": "pl:startedAt",
+          "ui:widget": "ui:date",
+          "ui:label": "Started"
+        },
+        {
+          "ui:field": "pl:fields.description",
+          "ui:widget": "ui:markdown"
+        },
+        {
+          "ui:field": "pl:fields.dueAt",
+          "ui:widget": "ui:date"
+        },
+        {
+          "ui:field": "pl:closedAt",
+          "ui:widget": "ui:date",
+          "ui:label": "Closed"
+        }
+      ],
+      "ui:relations": [
+        {
+          "@id": "ui:relation/waiting-on",
+          "ui:edge": "pl:edges.effectiveBlocker",
+          "ui:direction": "out",
+          "ui:title": "Waiting on"
+        },
+        {
+          "@id": "ui:relation/holding-up",
+          "ui:edge": "pl:edges.effectiveBlocker",
+          "ui:direction": "in",
+          "ui:title": "Holding up"
+        },
+        {
+          "@id": "ui:relation/sub-issues",
+          "ui:edge": "pl:edges.parentChild",
+          "ui:direction": "out",
+          "ui:title": "Sub-issues"
+        },
+        {
+          "@id": "ui:relation/related",
+          "ui:edge": "pl:edges.related",
+          "ui:direction": "both",
+          "ui:title": "Related",
+          "ui:otherAssertedEdges": true,
+          "ui:excludeEdges": [
+            "blocks",
+            "conditional-blocks",
+            "scope",
+            "parent-child",
+            "milestoneMembership"
+          ]
+        }
+      ],
+      "ui:actions": [
+        {
+          "@id": "ui/action/future-edit"
+        }
+      ]
+    },
+    {
+      "@id": "ui:page/milestone",
+      "@type": "ui:NodePage",
+      "ui:titleField": "pl:fields.title",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Milestone"
+        },
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:detail",
+      "ui:views": [
+        {
+          "@id": "ui:view/milestone/members"
+        }
+      ],
+      "ui:relations": [
+        "pl:edges.parentChild",
+        "pl:edges.milestoneMembership"
+      ]
+    },
+    {
+      "@id": "ui:view/milestone/members",
+      "@type": "ui:View",
+      "ui:title": "Members",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:groupedList",
+      "ui:groupBy": "ui:derived/lifecycle",
+      "ui:filter": {
+        "ui:derived": "visible"
+      },
+      "ui:sort": [
+        "pl:fields.priority",
+        "pl:@id"
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:scopeEdges": [
+        "pl:edges.parentChild",
+        "pl:edges.milestoneMembership"
+      ],
+      "ui:scopeDirection": "out"
+    },
+    {
+      "@id": "ui/action/future-edit",
+      "@type": "ui:Action",
+      "ui:title": "Edit",
+      "ui:enabled": false,
+      "ui:reason": "Write actions wait for the typed scope API cutover"
+    },
+    {
+      "@id": "ui:relation/waiting-on",
+      "@type": "ui:RelationPanel"
+    },
+    {
+      "@id": "ui:relation/holding-up",
+      "@type": "ui:RelationPanel"
+    },
+    {
+      "@id": "ui:relation/sub-issues",
+      "@type": "ui:RelationPanel"
+    },
+    {
+      "@id": "ui:relation/related",
+      "@type": "ui:RelationPanel"
+    },
+    {
+      "@id": "ui:count/needs-you",
+      "@type": "ui:Count",
+      "ui:view": {
+        "@id": "ui:view/needs-you"
+      },
+      "ui:section": {
+        "@id": "ui/view/needs-you/waiting-on-me"
+      }
+    },
+    {
+      "@id": "ui:count/changes",
+      "@type": "ui:Count",
+      "ui:view": {
+        "@id": "ui:view/changes"
+      },
+      "ui:kind": "unread"
+    },
+    {
+      "@id": "ui:count/in-progress",
+      "@type": "ui:Count",
+      "ui:view": {
+        "@id": "ui:view/in-progress"
+      },
+      "ui:filter": {
+        "ui:derived": "working"
+      }
+    },
+    {
+      "@id": "ui:count/blocked",
+      "@type": "ui:Count",
+      "ui:view": {
+        "@id": "ui/view/blocked-bottleneck"
+      }
+    },
+    {
+      "@id": "ui:count/milestones",
+      "@type": "ui:Count",
+      "ui:view": {
+        "@id": "ui/view/milestones"
+      }
+    },
+    {
+      "@id": "ui:count/ready",
+      "@type": "ui:Count",
+      "ui:view": {
+        "@id": "ui/view/ready"
+      }
+    },
+    {
+      "@id": "ui:count/issues",
+      "@type": "ui:Count",
+      "ui:view": {
+        "@id": "ui/view/all-issues"
+      }
+    },
+    {
+      "@id": "ui:presentation/id",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "id",
+      "ui:widget": "ui:identity",
+      "ui:label": "ID"
+    },
+    {
+      "@id": "ui:presentation/pl-atid",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:@id",
+      "ui:widget": "ui:identity",
+      "ui:label": "ID"
+    },
+    {
+      "@id": "ui:presentation/pl-fields-title",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:fields.title",
+      "ui:widget": "ui:title",
+      "ui:label": "Title"
+    },
+    {
+      "@id": "ui:presentation/pl-status",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:status",
+      "ui:widget": "ui:status",
+      "ui:label": "Status"
+    },
+    {
+      "@id": "ui:presentation/pl-fields-priority",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:fields.priority",
+      "ui:widget": "ui:priority",
+      "ui:label": "Priority"
+    },
+    {
+      "@id": "ui:presentation/pl-labels",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:labels",
+      "ui:widget": "ui:labels",
+      "ui:label": "Labels"
+    },
+    {
+      "@id": "ui:presentation/pl-fields-labels",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:fields.labels",
+      "ui:widget": "ui:labels",
+      "ui:label": "Labels"
+    },
+    {
+      "@id": "ui:presentation/pl-scope",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:scope",
+      "ui:widget": "ui:scope",
+      "ui:label": "Scope"
+    },
+    {
+      "@id": "ui:presentation/pl-lastActivity",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:lastActivity",
+      "ui:widget": "ui:date",
+      "ui:label": "Last activity"
+    },
+    {
+      "@id": "ui:presentation/pl-time",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:time",
+      "ui:widget": "ui:date",
+      "ui:label": "Time"
+    },
+    {
+      "@id": "ui:presentation/pl-createdAt",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:createdAt",
+      "ui:widget": "ui:date",
+      "ui:label": "Created"
+    },
+    {
+      "@id": "ui:presentation/pl-fields-dueAt",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:fields.dueAt",
+      "ui:widget": "ui:date",
+      "ui:label": "Due"
+    },
+    {
+      "@id": "ui:presentation/pl-fields-description",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:fields.description",
+      "ui:widget": "ui:markdown",
+      "ui:label": "Description"
+    },
+    {
+      "@id": "ui:presentation/pl-assignee",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:assignee",
+      "ui:widget": "ui:person",
+      "ui:label": "Assignee"
+    },
+    {
+      "@id": "ui:presentation/ui-derived-progress",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "ui:derived/progress",
+      "ui:widget": "ui:progress",
+      "ui:label": "Progress"
+    },
+    {
+      "@id": "ui:presentation/ui-derived-externalBlockers",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "ui:derived/externalBlockers",
+      "ui:widget": "ui:blockers",
+      "ui:label": "External blockers"
+    },
+    {
+      "@id": "ui:presentation/ui-derived-downstreamCount",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "ui:derived/downstreamCount",
+      "ui:widget": "ui:count",
+      "ui:label": "Downstream"
+    },
+    {
+      "@id": "ui:presentation/pl-kind",
+      "@type": "ui:FieldPresentation",
+      "ui:field": "pl:kind",
+      "ui:widget": "ui:kind",
+      "ui:label": "Kind"
+    },
+    {
+      "@id": "ui/view/project/waiting",
+      "@type": "ui:View",
+      "ui:title": "Waiting on you",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:list",
+      "ui:parameter": {
+        "@id": "ui:param/me"
+      },
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:derived": "open"
+          },
+          {
+            "ui:derived": "visible"
+          },
+          "$me",
+          {
+            "ui:field": "pl:labels",
+            "ui:labelNamespace": "waiting",
+            "ui:eq": "$me"
+          }
+        ]
+      },
+      "ui:sort": [
+        "pl:fields.priority",
+        "pl:lastActivity"
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:description": "Open issues labelled waiting on you in this project.",
+      "ui:tile": true,
+      "ui:opens": "inbox",
+      "ui:requiresParameter": "me"
+    },
+    {
+      "@id": "ui/view/project/in-progress",
+      "@type": "ui:View",
+      "ui:title": "In progress",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:list",
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:derived": "open"
+          },
+          {
+            "ui:derived": "visible"
+          },
+          {
+            "ui:derived": "working"
+          }
+        ]
+      },
+      "ui:sort": [
+        "pl:fields.priority",
+        "-pl:lastActivity",
+        "pl:@id"
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:description": "Recorded work in progress in this project.",
+      "ui:tile": true,
+      "ui:opens": "active"
+    },
+    {
+      "@id": "ui/view/project/blocked",
+      "@type": "ui:View",
+      "ui:title": "Blocked",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:list",
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:derived": "open"
+          },
+          {
+            "ui:derived": "visible"
+          },
+          {
+            "ui:derived": "blocked"
+          }
+        ]
+      },
+      "ui:sort": [
+        "pl:fields.priority",
+        "pl:@id"
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:description": "Open work waiting on effective blockers or marked blocked in this project.",
+      "ui:tile": true,
+      "ui:opens": "blocked"
+    },
+    {
+      "@id": "ui/view/project/ready-tile",
+      "@type": "ui:View",
+      "ui:title": "Ready to start",
+      "ui:sourceType": [
+        {
+          "@id": "pl:Issue"
+        },
+        {
+          "@id": "pl:Gate"
+        }
+      ],
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:list",
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:derived": "open"
+          },
+          {
+            "ui:derived": "visible"
+          },
+          {
+            "ui:derived": "readyEligible"
+          },
+          {
+            "ui:derived": "ready"
+          },
+          {
+            "ui:not": {
+              "ui:derived": "blocked"
+            }
+          },
+          {
+            "ui:not": {
+              "ui:derived": "hasOpenChildren"
+            }
+          }
+        ]
+      },
+      "ui:sort": [
+        "pl:fields.priority",
+        "pl:createdAt",
+        "pl:@id"
+      ],
+      "ui:columns": [
+        "pl:@id",
+        "pl:fields.title",
+        "pl:status",
+        "pl:fields.priority",
+        "pl:scope",
+        {
+          "ui:field": "pl:kind",
+          "ui:widget": "ui:kind"
+        },
+        {
+          "ui:field": "pl:labels",
+          "ui:widget": "ui:labels"
+        }
+      ],
+      "ui:description": "Open, eligible work ready to start in this project.",
+      "ui:tile": true,
+      "ui:opens": "ready"
+    },
+    {
+      "@id": "ui/view/project/closed",
+      "@type": "ui:View",
+      "ui:title": "Closed in 14 days",
+      "ui:sourceType": {
+        "@id": "pl:Change"
+      },
+      "ui:scope": "ui:currentNode",
+      "ui:layout": "ui:list",
+      "ui:filter": {
+        "ui:all": [
+          {
+            "ui:field": "pl:kind",
+            "ui:eq": "closed"
+          },
+          {
+            "ui:field": "pl:time",
+            "ui:withinDays": 14
+          }
+        ]
+      },
+      "ui:sort": [
+        "-pl:time"
+      ],
+      "ui:columns": [
+        "pl:kind",
+        "pl:target",
+        "pl:time"
+      ],
+      "ui:description": "Closure events recorded in this project over the last fourteen days.",
+      "ui:tile": true,
+      "ui:opens": "changes",
+      "ui:opensPrefs": {
+        "changesKind": "closed"
+      }
+    }
+  ]
+}
